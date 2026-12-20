@@ -32,3 +32,11 @@ sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 ```
 
 Later releases: `~/peerbelly-racing/deploy/deploy-racing.sh`.
+
+GitHub Actions runs **Web build** on pull requests and on `main`. A push to `main` also rsyncs the page to `/var/www/games/racing` when these repository secrets are set:
+
+| Secret | |
+|---|---|
+| `GAMING_HOST` | PB Gaming server that serves `games.peerbelly.com` |
+| `GAMING_USER` | SSH user that can write `/var/www/games/racing` |
+| `GAMING_SSH_KEY` | Private key for that user |
