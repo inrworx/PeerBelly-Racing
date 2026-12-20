@@ -31,7 +31,17 @@ Then add the `/racing` block from `deploy/Caddyfile.racing` to `/etc/caddy/Caddy
 sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 ```
 
-Later releases: `~/peerbelly-racing/deploy/deploy-racing.sh`.
+From the same Windows box that ships the website:
+
+```powershell
+cd C:\Users\krist\dev\PeerBelly-Racing
+git pull origin main
+powershell -ExecutionPolicy Bypass -File .\ship-alpha.ps1
+```
+
+That scp's `index.html` (and `favicon.ico` when present) to `root@64.177.47.132:/var/www/games/racing/`.
+
+On the games VM itself: `~/peerbelly-racing/deploy/deploy-racing.sh`.
 
 GitHub Actions runs **Web build** on pull requests and on `main`. A push to `main` also rsyncs the page to `/var/www/games/racing` on `games.peerbelly.com` (`64.177.47.132`) when these repository secrets are set:
 
